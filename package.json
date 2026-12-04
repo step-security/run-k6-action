@@ -1,0 +1,64 @@
+{
+  "name": "@step-security/run-k6-action",
+  "private": true,
+  "version": "1.6.0",
+  "packageManager": "npm@12.2.2",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "package": "ncc build src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write '**/*.{ts,js,json,md}'",
+    "format:check": "prettier --check '**/*.{ts,js,json,md}'"
+  },
+  "keywords": [],
+  "author": "step-security",
+  "publisher": "step-security",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/fs-extra": "11.0.4",
+    "@types/node": "26.6.6",
+    "@types/semver": "7.8.0",
+    "@vitest/coverage-v8": "5.1.0",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-import-resolver-typescript": "4.4.5",
+    "eslint-plugin-import": "2.32.0",
+    "eslint-plugin-unused-imports": "4.4.1",
+    "prettier": "3.9.10",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.1",
+    "vitest": "5.1.0"
+  },
+  "dependencies": {
+    "@actions/core": "^2.0.3",
+    "@actions/github": "8.0.1",
+    "@vercel/ncc": "^0.45.0",
+    "axios": "^1.21.1",
+    "fs-extra": "^11.4.1",
+    "semver": "^7.8.6"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix",
+      "prettier --ignore-unknown --write",
+      "bash -c 'tsc --noEmit'"
+    ]
+  },
+  "homepage": "https://github.com/step-security/run-k6-action#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/step-security/run-k6-action.git"
+  },
+  "bugs": {
+    "url": "https://github.com/step-security/run-k6-action/issues"
+  },
+  "engines": {
+    "node": ">=24",
+    "npm": ">=11"
+  }
+}
